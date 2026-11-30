@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reportar · LisGo</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, fast, no-nonsense — a sticker at a bus stop that talks back
+   IDEA: the yellow stop sign of Lisbon buses, answering in two taps
+   PICTURE: the stop's own name, large, on a yellow sign band; the six problem tiles are the working thing
+   COLOUR and TYPE: tram yellow #FFD500, asphalt #141414, white; category colours as accents; Figtree
+   LAYOUT: one calm column (max 480px), sign band on top, tiles, then detail and send */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#141414,#f3f1e6);--mute:light-dark(#66665f,#a5a59e);
+--soft:light-dark(#f2f2ef,#24272b);--line:light-dark(#e4e4df,#33373c);--y:#FFD500;--k:#141414}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #1F5AA6;outline-offset:2px}
+.wrap{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.sign{background:var(--y);color:var(--k);padding:18px 20px 22px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.logo{font-weight:800;font-size:18px}.logo i{font-style:normal;background:var(--k);color:#fff;border-radius:6px;padding:0 5px;margin-left:2px}
+.lang{display:flex;background:rgba(0,0,0,.08);border-radius:12px;padding:3px}
+.lang button{height:36px;min-width:44px;border-radius:9px;font-weight:800;font-size:14px}
+.lang button.on{background:var(--k);color:#fff}
+.at{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.at svg{flex:none}
+h1{font-size:40px;line-height:1.05;margin:4px 0 8px;font-weight:800;text-wrap:balance}
+.sub{font-size:16px;margin:0}
+main{padding:20px;flex:1}
+h2{font-size:24px;line-height:1.15;margin:0 0 14px;font-weight:800;text-wrap:balance}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{border:1.5px solid var(--line);border-radius:18px;padding:14px 12px;text-align:left;min-height:108px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:var(--bg)}
+.cat:hover{border-color:var(--ink)}
+.ci{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff}
+.cat b{font-size:16px;line-height:1.2;display:block}
+.good{width:100%;margin-top:12px;min-height:48px;border-radius:14px;background:var(--soft);font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 16px;border-radius:14px;background:var(--soft);font-weight:700;font-size:15px}
+.chip.on{background:var(--ink);color:var(--bg)}
+.q{font-size:17px;font-weight:800;margin:22px 0 10px}
+.sos{background:#141414;color:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.sos b{color:var(--y);font-size:26px}
+.sos span{font-size:14px}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px;font-size:16px;min-height:84px;resize:vertical;background:var(--bg)}
+.send{width:100%;height:56px;border-radius:16px;background:var(--k);color:#fff;font-weight:800;font-size:18px;margin-top:18px}
+.send:disabled{opacity:.35;cursor:default}
+:root[data-theme=dark] .send,.dk .send{background:var(--y);color:var(--k)}
+.back{min-height:44px;font-weight:700;color:var(--mute);margin-top:8px}
+.fine{font-size:13px;color:var(--mute);margin:14px 0 0}
+.done{text-align:center;padding-top:10px}
+.tick{width:84px;height:84px;border-radius:50%;background:var(--y);display:grid;place-items:center;margin:10px auto 16px;animation:pop .4s ease-out}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tick{animation:none}}
+.done p{margin:0 auto 10px;max-width:34ch}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:16px;font-weight:800;margin-top:10px;text-decoration:none;color:var(--k);background:var(--y)}
+.btn.s{background:var(--soft);color:var(--ink)}
+.teaser{display:flex;gap:12px;align-items:center;text-align:left;background:var(--soft);border-radius:16px;padding:14px;margin-top:18px;font-size:14px}
+.teaser svg{flex:none;width:44px;height:44px;border-radius:8px}
+footer{padding:16px 20px 24px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
+.demo{background:#1F5AA6;color:#fff;font-size:12px;font-weight:700;text-align:center;padding:6px 10px}
+.hp{position:absolute;left:-9999px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .send{background:var(--y);color:var(--k)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="demo" id="demo" hidden>Demo · nothing is sent</div>
+  <header class="sign">
+    <div class="top"><div class="logo">Lis<i>Go</i></div>
+      <div class="lang" role="group" aria-label="Language"><button data-lang="pt" class="on">PT</button><button data-lang="en">EN</button></div></div>
+    <div class="at"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg><span data-t="youAt"></span></div>
+    <h1 id="stop"></h1>
+    <div id="code" style="font-size:13px;font-weight:700;margin:-4px 0 8px;opacity:.75"></div>
+    <p class="sub" data-t="sub"></p>
+  </header>
+  <main id="main"></main>
+  <footer data-t="footer"></footer>
+</div>
+
+
+<script>
+{
+/* ================= CONFIG: fill in after creating the Google Form (see ANLEITUNG.md) =================
+   FORM_ACTION: https://docs.google.com/forms/d/e/<FORM_ID>/formResponse
+   ENTRY: the entry.<number> ids of the form questions, in the same names as below.
+   As long as FORM_ACTION is empty the page runs in demo mode and sends nothing. */
+const CONFIG={
+  "FORM_ACTION": "https://docs.google.com/forms/d/e/1FAIpQLSdz286_0zX5PwtYShA29fFYim3r__inutN7Qp8jf85wAMresw/formResponse",
+  "ENTRY": {
+    "event": "entry.331599770",
+    "stop": "entry.534533801",
+    "category": "entry.624535172",
+    "line": "entry.296702536",
+    "detail": "entry.948862497",
+    "note": "entry.1995075916",
+    "session": "entry.1982766956",
+    "lang": "entry.1952381941"
+  },
+  "CONTACT_EMAIL": ""
+};
+/* ============================================================================================== */
+const BASE='__',STOP0='__';const LIVE=false;let INJ=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const STOPS={'martim-moniz':['Martim Moniz','28E 708 734 760'],'praca-da-figueira':['Praça da Figueira','15E 714 759'],'cais-do-sodre':['Cais do Sodré','15E 25E 728 735'],
+ 'alameda':['Alameda','708 717 735 793'],'rossio':['Rossio','711 736 746 759'],'marques-de-pombal':['Marquês de Pombal','709 711 736 746'],'saldanha':['Saldanha','736 738 744'],
+ 'campo-grande':['Campo Grande','701 736 750'],'belem':['Belém','15E 714 727 728'],'oriente':['Oriente','705 708 728 750'],'sete-rios':['Sete Rios','701 746 758'],
+ 'areeiro':['Areeiro','705 708 727 735'],'chelas':['Chelas','718 759 793'],'ist-alameda':['Técnico · Alameda','708 717 735']};
+const q=(!STOP0.startsWith('__')&&STOP0)||new URLSearchParams(location.search).get('stop')||(location.hash.match(/^#s-([a-z0-9-]+)$/)||[])[1]||'805';
+const stopId=q.toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40)||'unknown';
+/* stop name and lines: real Carris data (injected live, or loaded from the network file in the prototype) */
+let stop=INJ&&INJ.n?[INJ.n,INJ.l.join(' '),stopId]:STOPS[stopId]?[STOPS[stopId][0],STOPS[stopId][1],'']:[/^[0-9]+$/.test(stopId)?'Carris '+stopId:stopId.split('-').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' '),'',/^[0-9]+$/.test(stopId)?stopId:''];
+function showStop(){$('#stop').textContent=stop[0];const c=$('#code');if(c)c.textContent=stop[2]?(lang==='pt'?'Paragem Carris ':'Carris stop ')+stop[2]:''}
+if(!LIVE&&!(INJ&&INJ.n)&&/^[0-9]+$/.test(stopId)){fetch('data/network.json').then(r=>r.json()).then(n=>{const f=n.stops.find(x=>x.id===stopId);if(f){stop=[f.n,f.l.join(' '),f.id];render()}}).catch(()=>{})}
+
+const L={
+ pt:{youAt:'Estás na paragem',sub:'Algo correu mal? Diz-nos em dois toques. Anónimo, sem app, sem registo.',what:'O que se passa?',good:'Está tudo bem hoje',
+  line:'Que linha?',dunno:'Não sei',more:'Queres acrescentar algo? (opcional)',send:'Enviar',change:'← Mudar',
+  sos:'Em perigo agora? Liga 112. Isto não é uma chamada de emergência.',
+  priv:'O formulário regista a paragem, a hora e as tuas respostas. Não incluas nomes, contactos ou outros dados pessoais na nota.',
+  thx:'Obrigado!',thxSub:'O teu reporte chegou. Juntamos todos os reportes desta paragem e mostramo-los à cidade.',goodThx:'Boa notícia! Também contamos as viagens que correram bem.',
+  map:'Ver o mapa de Lisboa',joined:'O teu reporte entrou no caso',follow:'Acompanhar o caso',mail:'Avisa-me por email quando houver uma decisão',again:'Reportar outra coisa',
+  teaser:'Na app LisGo ganhas XP e desbloqueias azulejos por cada reporte.',
+  footer:'Projeto de estudantes do Instituto Superior Técnico (Design Thinking, 2026). Os dados são usados para este estudo. As notas não aparecem no mapa público.',
+  contact:'Contacto',
+  cats:{late:'Está atrasado',noshow:'Não apareceu',crowded:'Demasiado cheio',unsafe:'Senti-me inseguro/a',broken:'Avariado ou sujo',other:'Outra coisa'},
+  det:{late:['Quanto atraso?',['5 min','10 min','15 min','20+ min']],noshow:['Quanto tempo esperaste?',['10 min','20 min','30+ min','Desisti']],
+   crowded:['Quão cheio estava?',['Lugares livres','Só de pé','A abarrotar','Não consegui entrar']],
+   unsafe:['O que te fez sentir inseguro/a?',['Alguém me incomodou','Assédio','Paragem escura ou vazia','Condução perigosa','Luta ou gritos','Outra coisa'],1],
+   broken:['O que está mal?',['Banco ou porta avariada','Sujo','Informação errada','Sem rampa ou elevador','Paragem danificada','Outra coisa'],1],
+   other:['O que aconteceu?',['O motorista não parou','Informação errada na app','Máquina de bilhetes','Outra coisa'],1]}},
+ en:{youAt:"You're at the stop",sub:'Something went wrong? Tell us in two taps. Anonymous, no app, no sign-up.',what:"What's wrong?",good:'All good today',
+  line:'Which line?',dunno:"Don't know",more:'Anything to add? (optional)',send:'Send',change:'← Change',
+  sos:'In danger right now? Call 112. This is not an emergency call.',
+  priv:'The form records the stop, the time and your answers. Leave names, contact details and other personal information out of the note.',
+  thx:'Thank you!',thxSub:'Your report arrived. We collect every report from this stop and show them to the city.',goodThx:'Good news! We count the trips that went well too.',
+  map:'See the Lisbon map',joined:'Your report joined case',follow:'Follow this case',mail:'Email me when there is a decision',again:'Report something else',
+  teaser:'In the LisGo app you earn XP and unlock azulejo tiles for every report.',
+  footer:'Student project at Instituto Superior Técnico (Design Thinking, 2026). The data is used for this study. Notes do not appear on the public map.',
+  contact:'Contact',
+  cats:{late:'Running late',noshow:"Didn't show up",crowded:'Too crowded',unsafe:'I felt unsafe',broken:'Broken or dirty',other:'Something else'},
+  det:{late:['How late was it?',['5 min','10 min','15 min','20+ min']],noshow:['How long did you wait?',['10 min','20 min','30+ min','Gave up']],
+   crowded:['How full was it?',['Seats free','Standing room','Packed',"Couldn't get on"]],
+   unsafe:['What made you feel unsafe?',['Someone bothered me','Harassment','Dark or empty stop','Reckless driving','Fight or shouting','Something else'],1],
+   broken:['What is wrong?',['Broken seat or door','Dirty','Wrong information','No ramp or lift','Stop damaged','Something else'],1],
+   other:['What happened?',["Driver didn't stop",'Wrong info in the app','Ticket machine','Something else'],1]}}};
+const COL={late:'#F28C00',noshow:'#e5322d',crowded:'#1F5AA6',unsafe:'#141414',broken:'#00995C',other:'#6b6b66'};
+const ICO={late:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',noshow:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l1.5-4M16 21l-1.5-4M9 7l6 6M15 7l-6 6"/>',
+ crowded:'<circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M2 20c.5-4 3-6 6-6s5.5 2 6 6M12 15c1-1 2.5-1 4-1 3 0 5.5 2 6 6"/>',
+ unsafe:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v5M12 16v.5"/>',broken:'<path d="M14 6a4 4 0 0 0 5 5l-8 8a2 2 0 0 1-3-3l8-8a4 4 0 0 0-2-2z"/>',other:'<path d="M4 5h16v11H9l-5 4z"/>'};
+
+let lang=(navigator.language||'pt').startsWith('pt')?'pt':'en';
+try{lang=localStorage.getItem('lisgo-lang')||lang}catch(e){}
+const session=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)).slice(0,18);
+let state={view:'cats',cat:null,line:null,det:[]};let sent=0;
+
+/* event logging: scan → start → report (funnel per stop) */
+function track(event,extra){const ev=Object.assign({event,stop:stopId,session,lang,ts:new Date().toISOString()},extra||{});
+ if(!CONFIG.FORM_ACTION){$('#demo').hidden=false;console.log('[LisGo demo]',ev);return}
+ const body=new URLSearchParams();Object.entries(CONFIG.ENTRY).forEach(([k,id])=>{if(id)body.append(id,String(ev[k]==null?'':ev[k]).slice(0,400))});
+ try{fetch(CONFIG.FORM_ACTION,{method:'POST',mode:'no-cors',keepalive:true,body})}catch(e){}}
+
+function render(){const t=L[lang];document.documentElement.lang=lang;showStop();
+ document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t[el.dataset.t]);
+ if(CONFIG.CONTACT_EMAIL){
+  const link=document.createElement('a');link.href='mailto:'+CONFIG.CONTACT_EMAIL;link.textContent=CONFIG.CONTACT_EMAIL;
+  $('footer').append(' '+t.contact+' — ',link);
+ }
+ document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+ const m=$('#main');
+ if(state.view==='cats'){
+  m.innerHTML=`<h2>${t.what}</h2><div class="cats">${Object.keys(t.cats).map(k=>`<button class="cat" data-cat="${k}"><span class="ci" style="background:${COL[k]}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">${ICO[k]}</svg></span><b>${t.cats[k]}</b></button>`).join('')}</div>
+  <button class="good" id="good">${t.good}</button><p class="fine">${t.priv}</p>`;return}
+ if(state.view==='detail'){const d=t.det[state.cat],lines=stop[1]?stop[1].split(' '):[];
+  m.innerHTML=`${state.cat==='unsafe'?`<div class="sos"><b>112</b><span>${t.sos}</span></div>`:''}
+  <h2>${t.cats[state.cat]}</h2>
+  ${lines.length?`<div class="q">${t.line}</div><div class="chips">${lines.concat([t.dunno]).map(l=>`<button class="chip ${state.line===l?'on':''}" data-line="${esc(l)}">${esc(l)}</button>`).join('')}</div>`:''}
+  <div class="q">${d[0]}</div><div class="chips">${d[1].map((o,i)=>`<button class="chip ${state.det.includes(i)?'on':''}" data-det="${i}">${o}</button>`).join('')}</div>
+  <div class="q">${t.more}</div><textarea id="note" maxlength="400"></textarea>
+  <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="send" id="send" ${state.det.length?'':'disabled'}>${t.send}</button>
+  <button class="back" id="chg">${t.change}</button><p class="fine">${t.priv}</p>`;
+  if(state.note)$('#note').value=state.note;
+  $('#note').addEventListener('input',e=>state.note=e.target.value);return}
+ if(state.view==='done'||state.view==='good'){
+  m.innerHTML=`<div class="done"><div class="tick"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></div>
+  <h2>${t.thx}</h2><p>${state.view==='good'?t.goodThx:t.thxSub}</p>
+  ${state.view==='done'&&window.LISGO_CAT_CASE?(()=>{const c=window.LISGO_CASES.find(x=>x.id===window.LISGO_CAT_CASE[state.lastCat]);return c?`<div class="teaser" style="display:block;margin:6px 0 10px"><span style="font-size:12px;font-weight:700;color:var(--mute)">${t.joined} ${c.id}</span><b style="display:block;font-size:16px">${esc(c.title)}</b><span style="font-size:14px">${esc(c.statusText)}</span>
+   <a class="btn" style="margin-top:10px" href="board.html#${c.id.toLowerCase()}">${t.follow}</a>
+   <label style="display:flex;gap:10px;align-items:center;margin-top:10px;font-size:14px;min-height:44px"><input type="checkbox" id="mailme" style="width:22px;height:22px"> ${t.mail}</label><div id="mailbox"></div></div>`:''})():''}
+  <a class="btn s" id="tomap" target="_top" href="${esc(LIVE?BASE+'?page=pulse&stop='+stopId:'pulse.html#qr-'+stopId)}">${t.map}</a>
+  <button class="btn s" id="again">${t.again}</button>
+  <div class="teaser"><svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#fff"/><g fill="#1d4fa0"><path d="M0 0h12a12 12 0 0 1-12 12z"/><path d="M40 0v12a12 12 0 0 1-12-12z"/><path d="M0 40v-12a12 12 0 0 1 12 12z"/><path d="M40 40h-12a12 12 0 0 1 12-12z"/><path d="M20 8l4 8 8 4-8 4-4 8-4-8-8-4 8-4z"/></g></svg><span>${t.teaser}</span></div></div>`}}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
+ if(b.dataset.lang){lang=b.dataset.lang;try{localStorage.setItem('lisgo-lang',lang)}catch(x){}return render()}
+ if(b.dataset.cat){state={view:'detail',cat:b.dataset.cat,line:null,det:[],note:''};track('start',{category:state.cat});render();return scrollTo(0,0)}
+ if(b.dataset.line){state.line=b.dataset.line;return render()}
+ if(b.dataset.det){const i=+b.dataset.det,multi=L[lang].det[state.cat][2];
+  state.det=multi?(state.det.includes(i)?state.det.filter(x=>x!==i):state.det.concat(i)):[i];return render()}
+ if(b.id==='chg'){state={view:'cats'};return render()}
+ if(b.id==='good'){track('all_good');state={view:'good'};return render()}
+ if(b.id==='send'){if($('#hp').value||sent>=5)return;sent++;
+  const en=L.en.det[state.cat][1];
+  track('report',{category:state.cat,line:state.line===L[lang].dunno?'unknown':(state.line||''),detail:state.det.map(i=>en[i]).join('; '),note:(state.note||'').slice(0,400)});
+  const lc=state.cat;state={view:'done',lastCat:lc};render();return scrollTo(0,0)}
+ if(b.id==='again'){state={view:'cats'};return render()}
+ if(b.id==='tomap')track('open_map')});
+
+document.addEventListener('change',e=>{if(e.target.id==='mailme'){const b=document.getElementById('mailbox');b.innerHTML=e.target.checked?'<input type="email" placeholder="email" aria-label="Email" style="width:100%;height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px">':''}});
+render();track('scan',{ref:document.referrer?'web':'direct'});
+}
+</script>
+</body>
+</html>
