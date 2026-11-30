@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lisbon Transit Pulse</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style> .leaflet-pane, .leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-tile-container, .leaflet-pane > svg, .leaflet-pane > canvas, .leaflet-zoom-box, .leaflet-image-layer, .leaflet-layer { position: absolute; left: 0; top: 0; } .leaflet-container { overflow: hidden; } .leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow { -webkit-user-select: none; -moz-user-select: none; user-select: none; -webkit-user-drag: none; } .leaflet-tile::selection { background: transparent; } .leaflet-safari .leaflet-tile { image-rendering: -webkit-optimize-contrast; } .leaflet-safari .leaflet-tile-container { width: 1600px; height: 1600px; -webkit-transform-origin: 0 0; } .leaflet-marker-icon, .leaflet-marker-shadow { display: block; } .leaflet-container .leaflet-overlay-pane svg { max-width: none !important; max-height: none !important; } .leaflet-container .leaflet-marker-pane img, .leaflet-container .leaflet-shadow-pane img, .leaflet-container .leaflet-tile-pane img, .leaflet-container img.leaflet-image-layer, .leaflet-container .leaflet-tile { max-width: none !important; max-height: none !important; width: auto; padding: 0; } .leaflet-container img.leaflet-tile { mix-blend-mode: plus-lighter; } .leaflet-container.leaflet-touch-zoom { -ms-touch-action: pan-x pan-y; touch-action: pan-x pan-y; } .leaflet-container.leaflet-touch-drag { -ms-touch-action: pinch-zoom; touch-action: none; touch-action: pinch-zoom; } .leaflet-container.leaflet-touch-drag.leaflet-touch-zoom { -ms-touch-action: none; touch-action: none; } .leaflet-container { -webkit-tap-highlight-color: transparent; } .leaflet-container a { -webkit-tap-highlight-color: rgba(51, 181, 229, 0.4); } .leaflet-tile { filter: inherit; visibility: hidden; } .leaflet-tile-loaded { visibility: inherit; } .leaflet-zoom-box { width: 0; height: 0; -moz-box-sizing: border-box; box-sizing: border-box; z-index: 800; } .leaflet-overlay-pane svg { -moz-user-select: none; } .leaflet-pane { z-index: 400; } .leaflet-tile-pane { z-index: 200; } .leaflet-overlay-pane { z-index: 400; } .leaflet-shadow-pane { z-index: 500; } .leaflet-marker-pane { z-index: 600; } .leaflet-tooltip-pane { z-index: 650; } .leaflet-popup-pane { z-index: 700; } .leaflet-map-pane canvas { z-index: 100; } .leaflet-map-pane svg { z-index: 200; } .leaflet-vml-shape { width: 1px; height: 1px; } .lvml { behavior: url(#default#VML); display: inline-block; position: absolute; } .leaflet-control { position: relative; z-index: 800; pointer-events: visiblePainted; pointer-events: auto; } .leaflet-top, .leaflet-bottom { position: absolute; z-index: 1000; pointer-events: none; } .leaflet-top { top: 0; } .leaflet-right { right: 0; } .leaflet-bottom { bottom: 0; } .leaflet-left { left: 0; } .leaflet-control { float: left; clear: both; } .leaflet-right .leaflet-control { float: right; } .leaflet-top .leaflet-control { margin-top: 10px; } .leaflet-bottom .leaflet-control { margin-bottom: 10px; } .leaflet-left .leaflet-control { margin-left: 10px; } .leaflet-right .leaflet-control { margin-right: 10px; } .leaflet-fade-anim .leaflet-popup { opacity: 0; -webkit-transition: opacity 0.2s linear; -moz-transition: opacity 0.2s linear; transition: opacity 0.2s linear; } .leaflet-fade-anim .leaflet-map-pane .leaflet-popup { opacity: 1; } .leaflet-zoom-animated { -webkit-transform-origin: 0 0; -ms-transform-origin: 0 0; transform-origin: 0 0; } svg.leaflet-zoom-animated { will-change: transform; } .leaflet-zoom-anim .leaflet-zoom-animated { -webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1); -moz-transition: -moz-transform 0.25s cubic-bezier(0,0,0.25,1); transition: transform 0.25s cubic-bezier(0,0,0.25,1); } .leaflet-zoom-anim .leaflet-tile, .leaflet-pan-anim .leaflet-tile { -webkit-transition: none; -moz-transition: none; transition: none; } .leaflet-zoom-anim .leaflet-zoom-hide { visibility: hidden; } .leaflet-interactive { cursor: pointer; } .leaflet-grab { cursor: -webkit-grab; cursor: -moz-grab; cursor: grab; } .leaflet-crosshair, .leaflet-crosshair .leaflet-interactive { cursor: crosshair; } .leaflet-popup-pane, .leaflet-control { cursor: auto; } .leaflet-dragging .leaflet-grab, .leaflet-dragging .leaflet-grab .leaflet-interactive, .leaflet-dragging .leaflet-marker-draggable { cursor: move; cursor: -webkit-grabbing; cursor: -moz-grabbing; cursor: grabbing; } .leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-image-layer, .leaflet-pane > svg path, .leaflet-tile-container { pointer-events: none; } .leaflet-marker-icon.leaflet-interactive, .leaflet-image-layer.leaflet-interactive, .leaflet-pane > svg path.leaflet-interactive, svg.leaflet-image-layer.leaflet-interactive path { pointer-events: visiblePainted; pointer-events: auto; } .leaflet-container { background: #ddd; outline-offset: 1px; } .leaflet-container a { color: #0078A8; } .leaflet-zoom-box { border: 2px dotted #38f; background: rgba(255,255,255,0.5); } .leaflet-container { font-family: "Helvetica Neue", Arial, Helvetica, sans-serif; font-size: 12px; font-size: 0.75rem; line-height: 1.5; } .leaflet-bar { box-shadow: 0 1px 5px rgba(0,0,0,0.65); border-radius: 4px; } .leaflet-bar a { background-color: #fff; border-bottom: 1px solid #ccc; width: 26px; height: 26px; line-height: 26px; display: block; text-align: center; text-decoration: none; color: black; } .leaflet-bar a, .leaflet-control-layers-toggle { background-position: 50% 50%; background-repeat: no-repeat; display: block; } .leaflet-bar a:hover, .leaflet-bar a:focus { background-color: #f4f4f4; } .leaflet-bar a:first-child { border-top-left-radius: 4px; border-top-right-radius: 4px; } .leaflet-bar a:last-child { border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; border-bottom: none; } .leaflet-bar a.leaflet-disabled { cursor: default; background-color: #f4f4f4; color: #bbb; } .leaflet-touch .leaflet-bar a { width: 30px; height: 30px; line-height: 30px; } .leaflet-touch .leaflet-bar a:first-child { border-top-left-radius: 2px; border-top-right-radius: 2px; } .leaflet-touch .leaflet-bar a:last-child { border-bottom-left-radius: 2px; border-bottom-right-radius: 2px; } .leaflet-control-zoom-in, .leaflet-control-zoom-out { font: bold 18px 'Lucida Console', Monaco, monospace; text-indent: 1px; } .leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out { font-size: 22px; } .leaflet-control-layers { box-shadow: 0 1px 5px rgba(0,0,0,0.4); background: #fff; border-radius: 5px; } .leaflet-control-layers-toggle { background-image: url(images/layers.png); width: 36px; height: 36px; } .leaflet-retina .leaflet-control-layers-toggle { background-image: url(images/layers-2x.png); background-size: 26px 26px; } .leaflet-touch .leaflet-control-layers-toggle { width: 44px; height: 44px; } .leaflet-control-layers .leaflet-control-layers-list, .leaflet-control-layers-expanded .leaflet-control-layers-toggle { display: none; } .leaflet-control-layers-expanded .leaflet-control-layers-list { display: block; position: relative; } .leaflet-control-layers-expanded { padding: 6px 10px 6px 6px; color: #333; background: #fff; } .leaflet-control-layers-scrollbar { overflow-y: scroll; overflow-x: hidden; padding-right: 5px; } .leaflet-control-layers-selector { margin-top: 2px; position: relative; top: 1px; } .leaflet-control-layers label { display: block; font-size: 13px; font-size: 1.08333em; } .leaflet-control-layers-separator { height: 0; border-top: 1px solid #ddd; margin: 5px -10px 5px -6px; } .leaflet-default-icon-path { background-image: url(images/marker-icon.png); } .leaflet-container .leaflet-control-attribution { background: #fff; background: rgba(255, 255, 255, 0.8); margin: 0; } .leaflet-control-attribution, .leaflet-control-scale-line { padding: 0 5px; color: #333; line-height: 1.4; } .leaflet-control-attribution a { text-decoration: none; } .leaflet-control-attribution a:hover, .leaflet-control-attribution a:focus { text-decoration: underline; } .leaflet-attribution-flag { display: inline !important; vertical-align: baseline !important; width: 1em; height: 0.6669em; } .leaflet-left .leaflet-control-scale { margin-left: 5px; } .leaflet-bottom .leaflet-control-scale { margin-bottom: 5px; } .leaflet-control-scale-line { border: 2px solid #777; border-top: none; line-height: 1.1; padding: 2px 5px 1px; white-space: nowrap; -moz-box-sizing: border-box; box-sizing: border-box; background: rgba(255, 255, 255, 0.8); text-shadow: 1px 1px #fff; } .leaflet-control-scale-line:not(:first-child) { border-top: 2px solid #777; border-bottom: none; margin-top: -2px; } .leaflet-control-scale-line:not(:first-child):not(:last-child) { border-bottom: 2px solid #777; } .leaflet-touch .leaflet-control-attribution, .leaflet-touch .leaflet-control-layers, .leaflet-touch .leaflet-bar { box-shadow: none; } .leaflet-touch .leaflet-control-layers, .leaflet-touch .leaflet-bar { border: 2px solid rgba(0,0,0,0.2); background-clip: padding-box; } .leaflet-popup { position: absolute; text-align: center; margin-bottom: 20px; } .leaflet-popup-content-wrapper { padding: 1px; text-align: left; border-radius: 12px; } .leaflet-popup-content { margin: 13px 24px 13px 20px; line-height: 1.3; font-size: 13px; font-size: 1.08333em; min-height: 1px; } .leaflet-popup-content p { margin: 17px 0; margin: 1.3em 0; } .leaflet-popup-tip-container { width: 40px; height: 20px; position: absolute; left: 50%; margin-top: -1px; margin-left: -20px; overflow: hidden; pointer-events: none; } .leaflet-popup-tip { width: 17px; height: 17px; padding: 1px; margin: -10px auto 0; pointer-events: auto; -webkit-transform: rotate(45deg); -moz-transform: rotate(45deg); -ms-transform: rotate(45deg); transform: rotate(45deg); } .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: white; color: #333; box-shadow: 0 3px 14px rgba(0,0,0,0.4); } .leaflet-container a.leaflet-popup-close-button { position: absolute; top: 0; right: 0; border: none; text-align: center; width: 24px; height: 24px; font: 16px/24px Tahoma, Verdana, sans-serif; color: #757575; text-decoration: none; background: transparent; } .leaflet-container a.leaflet-popup-close-button:hover, .leaflet-container a.leaflet-popup-close-button:focus { color: #585858; } .leaflet-popup-scrolled { overflow: auto; } .leaflet-oldie .leaflet-popup-content-wrapper { -ms-zoom: 1; } .leaflet-oldie .leaflet-popup-tip { width: 24px; margin: 0 auto; -ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)"; filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678); } .leaflet-oldie .leaflet-control-zoom, .leaflet-oldie .leaflet-control-layers, .leaflet-oldie .leaflet-popup-content-wrapper, .leaflet-oldie .leaflet-popup-tip { border: 1px solid #999; } .leaflet-div-icon { background: #fff; border: 1px solid #666; } .leaflet-tooltip { position: absolute; padding: 6px; background-color: #fff; border: 1px solid #fff; border-radius: 3px; color: #222; white-space: nowrap; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; pointer-events: none; box-shadow: 0 1px 3px rgba(0,0,0,0.4); } .leaflet-tooltip.leaflet-interactive { cursor: pointer; pointer-events: auto; } .leaflet-tooltip-top:before, .leaflet-tooltip-bottom:before, .leaflet-tooltip-left:before, .leaflet-tooltip-right:before { position: absolute; pointer-events: none; border: 6px solid transparent; background: transparent; content: ""; } .leaflet-tooltip-bottom { margin-top: 6px; } .leaflet-tooltip-top { margin-top: -6px; } .leaflet-tooltip-bottom:before, .leaflet-tooltip-top:before { left: 50%; margin-left: -6px; } .leaflet-tooltip-top:before { bottom: 0; margin-bottom: -12px; border-top-color: #fff; } .leaflet-tooltip-bottom:before { top: 0; margin-top: -12px; margin-left: -6px; border-bottom-color: #fff; } .leaflet-tooltip-left { margin-left: -6px; } .leaflet-tooltip-right { margin-left: 6px; } .leaflet-tooltip-left:before, .leaflet-tooltip-right:before { top: 50%; margin-top: -6px; } .leaflet-tooltip-left:before { right: 0; margin-right: -12px; border-left-color: #fff; } .leaflet-tooltip-right:before { left: 0; margin-left: -12px; border-right-color: #fff; } @media print { .leaflet-control { -webkit-print-color-adjust: exact; print-color-adjust: exact; } } </style>
+<style>
+/* VOICE: civic, honest, a little urgent — Lisbon's transit pulse from riders' own reports
+   IDEA: a night map of the real Carris network where trouble glows
+   PICTURE: the full-bleed map: every real Carris line and stop; reported places glow amber to red
+   COLOUR and TYPE: asphalt night #121417, river #1b2a36, heat amber to red; LisGo yellow accents; Figtree
+   LAYOUT: map fills the screen; control panel top-left, ranking / detail panel right; bottom sheet on phones */
+:root{color-scheme:light dark;--panel:light-dark(#ffffff,#1d2024);--ink:light-dark(#141414,#f1f1ee);--mute:light-dark(#66665f,#a3a39c);
+--soft:light-dark(#f1f1ee,#2a2e33);--line:light-dark(#e4e4df,#33383e);--y:#FFD500;--k:#141414}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#121417;color:var(--ink);font:15px/1.45 Figtree,system-ui,sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+#map{position:absolute;inset:0;background:#121417}
+.leaflet-container{font:inherit;background:#121417}
+.leaflet-control-attribution{font-size:10px;background:rgba(18,20,23,.7)!important;color:#9aa0a6}
+.leaflet-control-attribution a{color:#c9ced3}
+.leaflet-tooltip{font:600 13px Figtree,system-ui,sans-serif;background:#141414;color:#fff;border:0;border-radius:8px;padding:4px 8px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.leaflet-tooltip:before{display:none}
+.panel{position:absolute;background:var(--panel);border-radius:20px;box-shadow:0 12px 32px rgba(0,0,0,.35);z-index:1000}
+.ctrl{top:16px;left:16px;width:360px;padding:16px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{font-weight:800;background:var(--y);color:var(--k);border-radius:10px;padding:3px 9px;font-size:15px;white-space:nowrap}
+h1{font-size:22px;line-height:1.1;margin:0;font-weight:800}
+.sub{color:var(--mute);font-size:13px;margin:6px 0 12px}
+.toprow{position:relative}
+.search{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:14px;padding:0 12px}
+.search input{border:0;background:transparent;font-size:16px;height:44px;flex:1;outline:none}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--panel);border-radius:14px;box-shadow:0 12px 28px rgba(0,0,0,.3);overflow:hidden;z-index:5}
+.sugg button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);min-height:48px}
+.sugg button:last-child{border-bottom:0}
+.sugg small{color:var(--mute);display:block;font-size:12px}
+.lbl{font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{flex:none;height:36px;padding:0 12px;border-radius:18px;background:var(--soft);font-weight:700;font-size:13px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--ink);color:var(--panel)}
+.legend{margin-top:12px}
+.ramp{height:8px;border-radius:4px;background:linear-gradient(90deg,#f6c445,#ff8a2a 40%,#ff3b30 75%,#d1003f)}
+.legend .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px}
+.side{top:16px;right:16px;width:350px;max-height:calc(100% - 32px);display:flex;flex-direction:column;overflow:hidden}
+.side .in{padding:16px;overflow-y:auto}
+h2{font-size:18px;margin:0 0 2px;font-weight:800;line-height:1.2}
+.hint{font-size:13px;color:var(--mute);margin-bottom:10px}
+.tabs2{display:flex;gap:4px;background:var(--soft);border-radius:12px;padding:3px;margin:8px 0 6px}
+.tabs2 button{flex:1;height:34px;border-radius:9px;font-weight:700;font-size:13px}
+.tabs2 button.on{background:var(--ink);color:var(--panel)}
+.rank{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--line);min-height:52px}
+.rank:last-child{border-bottom:0}
+.rank .n{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#141414;flex:none}
+.rank .t{flex:1}.rank .t b{display:block;font-size:14px}.rank .t span{font-size:12px;color:var(--mute)}
+.rank .v{font-weight:800;white-space:nowrap;text-align:right}
+.met{margin:9px 0}
+.met .top{display:flex;justify-content:space-between;font-size:13px;gap:8px}
+.met .top b{white-space:nowrap}
+.met.on .top span{font-weight:800}
+.bar{height:8px;border-radius:4px;background:var(--soft);margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px}
+.badges{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 4px}
+.badge{height:24px;padding:0 8px;border-radius:6px;font-weight:800;font-size:12px;background:#F28C00;color:#fff;display:inline-flex;align-items:center}
+.badge.t{background:var(--y);color:#141414}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;height:48px;border-radius:14px;background:var(--y);color:#141414;font-weight:800;margin-top:12px;text-decoration:none}
+.ghost{width:100%;height:44px;border-radius:14px;background:var(--soft);font-weight:700;margin-top:8px}
+.empty{background:var(--soft);border-radius:14px;padding:14px;font-size:14px;margin-top:6px}
+.empty b{display:block;margin-bottom:2px}
+.zoom{position:absolute;right:16px;bottom:24px;display:flex;flex-direction:column;gap:8px;z-index:1000}
+.zoom button{width:44px;height:44px;border-radius:12px;background:var(--panel);font-size:20px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.banner{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:1001;background:var(--y);color:#141414;border-radius:16px;padding:12px 16px;display:none;gap:12px;align-items:center;box-shadow:0 10px 24px rgba(0,0,0,.35);width:min(520px,calc(100% - 32px))}
+.banner.on{display:flex}
+.banner b{display:block}
+.banner span{font-size:13px}
+.banner button,.banner a{height:40px;padding:0 14px;border-radius:12px;background:#141414;color:#fff;font-weight:700;white-space:nowrap;flex:none;display:inline-flex;align-items:center;text-decoration:none}
+.note{position:absolute;left:16px;bottom:16px;font-size:12px;color:#8b9198;z-index:900;max-width:40ch}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:#c9ced3;z-index:1100;pointer-events:none;font-weight:700}
+.toast{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:var(--y);color:#141414;padding:10px 16px;border-radius:14px;font-weight:700;font-size:14px;z-index:1200;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+.tsel,.handle,.mleg{display:none}
+@media (max-width:760px){
+ body{--sh:40%}
+ body.full{--sh:74%}
+ .ctrl{left:8px;right:8px;top:8px;width:auto;padding:8px;border-radius:18px}
+ .brand,.ctrl .sub,.ctrl .legend,.lbl,#times{display:none}
+ .toprow{display:flex;gap:6px}
+ .search{flex:1;border-radius:12px;padding:0 10px}
+ .search input{height:42px}
+ .tsel{display:block;height:42px;border-radius:12px;border:0;background:var(--soft);font-weight:700;font-size:15px;padding:0 6px;max-width:132px;flex:none}
+ #metrics{margin-top:6px;flex-wrap:nowrap;gap:2px;background:var(--soft);border-radius:12px;padding:3px}
+ #metrics .chip{flex:1 1 0;height:36px;padding:0 4px;font-size:13px;background:transparent;justify-content:center;border-radius:9px}
+ #metrics .chip.on{background:var(--ink);color:var(--panel)}
+ .side{top:auto;bottom:0;left:0;right:0;width:auto;height:var(--sh);max-height:none;border-radius:22px 22px 0 0;transition:height .25s ease}
+ .side .in{padding:0 16px 16px}
+ .handle{display:block;width:100%;height:28px;position:relative;flex:none}
+ .handle::after{content:"";position:absolute;left:50%;top:10px;width:42px;height:5px;border-radius:3px;background:var(--line);transform:translateX(-50%)}
+ .mleg{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);margin:-4px 0 6px}
+ .mleg .ramp{width:70px;height:6px;flex:none}
+ .zoom{right:10px;bottom:calc(var(--sh) + 10px);transition:bottom .25s ease}
+ .zoom #zi,.zoom #zo{display:none}
+ .note{display:none}
+ .leaflet-bottom{bottom:var(--sh)}
+ .banner{bottom:calc(var(--sh) + 10px);width:calc(100% - 76px);left:10px;transform:none;padding:10px 12px}
+}
+@media (prefers-reduced-motion:reduce){.side,.zoom{transition:none}}
+body.app .ctrl{top:50px}
+body.app .brand .logo{display:none}
+
+@keyframes popIn{0%{opacity:0;transform:translateY(12px) scale(.96)}100%{opacity:1;transform:none}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+.rank,.met,.case,.badge,.empty{animation:popIn .45s cubic-bezier(.2,1.5,.4,1) both}
+.rank:nth-child(2),.case:nth-child(2){animation-delay:.05s}.rank:nth-child(3),.case:nth-child(3){animation-delay:.1s}.rank:nth-child(4),.case:nth-child(4){animation-delay:.15s}.rank:nth-child(5),.case:nth-child(5){animation-delay:.2s}.rank:nth-child(6),.case:nth-child(6){animation-delay:.25s}.rank:nth-child(7){animation-delay:.3s}.rank:nth-child(8){animation-delay:.35s}.rank:nth-child(9){animation-delay:.4s}.rank:nth-child(10){animation-delay:.45s}
+.chip.on,.role button.on{animation:bump .35s cubic-bezier(.2,1.5,.4,1)}
+button{transition:transform .14s cubic-bezier(.2,1.5,.4,1),background-color .2s}
+button:active{transform:scale(.94)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="map" role="application" aria-label="Map of the Carris network in Lisbon"></div>
+<div class="loading" id="loading">Loading the Carris network…</div>
+
+<div class="panel ctrl">
+  <div class="brand"><span class="logo">LisGo</span><h1>Lisbon Transit Pulse</h1></div>
+  <p class="sub" id="sub">Where riders report problems on the real Carris network: buses, trams and every stop.</p>
+  <div class="toprow"><form class="search" id="sf" autocomplete="off"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" placeholder="Find a stop or line" aria-label="Find a stop or line"></form>
+    <select class="tsel" id="tsel" aria-label="Time of day"></select>
+    <div class="sugg" id="sugg" hidden></div></div>
+  <div class="lbl">Show reports about</div>
+  <div class="chips" id="metrics"></div>
+  <div class="lbl">When</div>
+  <div class="chips" id="times"></div>
+  <div class="legend"><div class="ramp"></div><div class="ends"><span>Few reports</span><span>Many reports</span></div></div>
+</div>
+
+<div class="banner" id="banner"><div style="flex:1"><b id="bn-t">You scanned the QR code</b><span>Your stop is highlighted. See how it compares with the rest of Lisbon.</span></div><a id="bn-b" href="#" target="_top">Report here</a></div>
+<aside class="panel side" id="sheet"><button class="handle" id="hdl" aria-label="Expand or collapse the list"></button><div class="in" id="side"></div></aside>
+<div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Show all Lisbon" style="font-size:14px">⤢</button></div>
+<div class="note" id="note"></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* ================= CONFIG (see ANLEITUNG.md) =================
+   REPORTS_CSV: 'publish to web' CSV link of the sheet tab "public" (columns: time,event,stop,category,line,detail).
+   Empty = the map shows the real network but no reports yet. Never put sample data here. */
+const CONFIG={REPORTS_CSV:"https://docs.google.com/spreadsheets/d/e/2PACX-1vT6IrMqF5T2rB9tEfW5lt6fKAf6VZPIoLdgIJiGdfFszFt2WIhUSzIXMgbPV4q5uY9IyXRBqTlscinn/pub?gid=1075868599&single=true&output=csv",TILES:true};
+/* ============================================================== */
+const BASE='__',QR0='__';const LIVE=false;
+const inApp=location.hash==='#app';
+if(inApp)document.body.classList.add('app');
+const M=[{k:'late',t:'Delays',long:'Late or delayed'},{k:'noshow',t:'No-shows',long:"Didn't show up"},{k:'crowded',t:'Crowding',long:'Too crowded'},{k:'unsafe',t:'Safety',long:'Felt unsafe'},{k:'broken',t:'Broken',long:'Broken or dirty'},{k:'all',t:'All',long:'All reports'}];
+const SHOWN=[0,1,2,3,5];
+const T=[{t:'All day',h:null},{t:'Morning peak',h:[6,10]},{t:'Afternoon',h:[15,20]},{t:'Night',h:[21,5]}];
+let mi=0,ti=0,tab='stops',sel=null,NET=null,REP=[],stopById={},lineInfo={},agg=null,qrStop=null;
+
+/* ---------- data ---------- */
+function run(fn){return new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn]())}
+async function loadNetwork(){if(LIVE)return JSON.parse(await run('getNetwork'));const r=await fetch('data/network.json');return r.json()}
+async function loadReports(){if(!CONFIG.REPORTS_CSV)return [];
+ try{
+  const response=await fetch(CONFIG.REPORTS_CSV,{cache:'no-store'});
+  if(!response.ok)throw new Error('CSV HTTP '+response.status);
+  const [header,...rows]=(await response.text()).replace(/^\uFEFF/,'').split(/\r?\n/);
+  if(parseCSV(header).join(',')!=='time,event,stop,category,line,detail')throw new Error('Unexpected CSV columns');
+  const now=Date.now(),out=[];
+  const categories=new Set(['late','noshow','crowded','unsafe','broken','other']);
+  rows.forEach(row=>{
+   if(!row.trim())return;
+   const [time,event,stop,category,line]=parseCSV(row);
+   if(event!=='report'||!/^\d+$/.test(stop)||!Object.hasOwn(stopById,stop)||!categories.has(category))return;
+   const ts=new Date(time.replace(' ','T')),age=now-ts;
+   if(!Number.isFinite(age)||age<0||age>30*864e5)return;
+   out.push([stop,stopById[stop].l.includes(line)?line:'',category,ts.getHours(),Math.floor(age/864e5)]);
+  });
+  return out;
+ }catch(e){console.warn('LisGo: could not load public reports',e);return []}
+}
+function parseCSV(l){const o=[];let cur='',qq=false;for(let i=0;i<l.length;i++){const ch=l[i];if(qq){if(ch==='"'&&l[i+1]==='"'){cur+='"';i++}else if(ch==='"')qq=false;else cur+=ch}else if(ch==='"')qq=true;else if(ch===','){o.push(cur);cur=''}else cur+=ch}o.push(cur);return o}
+/* ---------- aggregation ---------- */
+const inTime=h=>{const r=T[ti].h;if(!r)return true;return r[0]<r[1]?h>=r[0]&&h<r[1]:h>=r[0]||h<r[1]};
+function aggregate(){const k=M[mi].k,st={},ln={},stAll={},lnAll={};let n=0;
+ REP.forEach(([sid,line,cat,h])=>{if(!inTime(h))return;
+  const a=stAll[sid]||(stAll[sid]={});a[cat]=(a[cat]||0)+1;a.all=(a.all||0)+1;
+  if(line){const b=lnAll[line]||(lnAll[line]={});b[cat]=(b[cat]||0)+1;b.all=(b.all||0)+1}
+  if(k!=='all'&&cat!==k)return;n++;st[sid]=(st[sid]||0)+1;if(line)ln[line]=(ln[line]||0)+1});
+ const ms=Math.max(1,...Object.values(st)),ml=Math.max(1,...Object.values(ln));
+ agg={st,ln,stAll,lnAll,ms,ml,n}}
+function ramp(t){const st=[[0,[246,196,69]],[.4,[255,138,42]],[.75,[255,59,48]],[1,[209,0,63]]];t=Math.max(0,Math.min(1,t));
+ for(let i=1;i<st.length;i++)if(t<=st[i][0]){const [a,ca]=st[i-1],[b,cb]=st[i],f=(t-a)/(b-a);return 'rgb('+ca.map((c,j)=>Math.round(c+(cb[j]-c)*f)).join(',')+')'}return '#d1003f'}
+const heat=(v,m)=>Math.sqrt(v/m);
+
+/* ---------- map ---------- */
+const map=L.map('map',{preferCanvas:true,zoomControl:false,attributionControl:true,minZoom:11,maxZoom:18,maxBounds:[[38.60,-9.40],[38.86,-8.95]]}).setView([38.728,-9.145],13);
+map.attributionControl.setPrefix(false);
+if(CONFIG.TILES){L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© OpenStreetMap contributors © CARTO'}).addTo(map)}
+else{/* no map images in the prototype: draw the river so the city reads */
+ L.polygon([[38.6905,-9.27],[38.6925,-9.215],[38.6935,-9.205],[38.6985,-9.185],[38.7005,-9.17],[38.7035,-9.15],[38.705,-9.136],[38.709,-9.122],[38.72,-9.11],[38.733,-9.1],[38.75,-9.095],[38.765,-9.092],[38.80,-9.088],[38.86,-9.0],[38.86,-8.9],[38.55,-8.9],[38.55,-9.4],[38.69,-9.4]],{stroke:false,fillColor:'#1b2a36',fillOpacity:1,interactive:false}).addTo(map);
+ map.attributionControl.addAttribution('Network: Carris GTFS')}
+const canvas=L.canvas({padding:.3,tolerance:6});
+const baseLines=L.layerGroup().addTo(map),hotLines=L.layerGroup().addTo(map),allStops=L.layerGroup(),hotStops=L.layerGroup().addTo(map),selLayer=L.layerGroup().addTo(map);
+const isTram=r=>/E$/.test(r);
+let shapeLayers=[];
+function buildBase(){NET.shapes.forEach(sh=>{const pl=L.polyline(sh.p,{renderer:canvas,color:isTram(sh.r)?'#9c9370':'#5d6a74',weight:isTram(sh.r)?2.4:1.6,opacity:.75});
+  pl.on('click',e=>{L.DomEvent.stop(e);select({line:sh.r},1)});pl.bindTooltip((isTram(sh.r)?'Tram ':'Bus ')+sh.r,{sticky:true});baseLines.addLayer(pl);shapeLayers.push([sh,pl])});
+ NET.stops.forEach(st=>{const c=L.circleMarker([st.y,st.x],{renderer:canvas,radius:3,color:'#121417',weight:1,fillColor:'#dfe3e6',fillOpacity:.9});
+  c.on('click',e=>{L.DomEvent.stop(e);select({stop:st.id},1)});c.bindTooltip(st.n,{direction:'top',offset:[0,-4]});allStops.addLayer(c)});
+ const z=()=>{if(map.getZoom()>=15)map.addLayer(allStops);else map.removeLayer(allStops)};map.on('zoomend',z);z()}
+function paint(){aggregate();hotLines.clearLayers();hotStops.clearLayers();
+ const lmin=Math.max(2,agg.ml*.22);shapeLayers.filter(([sh])=>agg.ln[sh.r]>=lmin).sort((a,b)=>agg.ln[a[0].r]-agg.ln[b[0].r]).forEach(([sh])=>{const t=heat(agg.ln[sh.r],agg.ml),c=ramp(t);
+  if(t>.55)hotLines.addLayer(L.polyline(sh.p,{renderer:canvas,color:c,weight:7+t*10,opacity:.13,interactive:false}));
+  const pl=L.polyline(sh.p,{renderer:canvas,color:c,weight:2+t*3,opacity:.9});pl.on('click',e=>{L.DomEvent.stop(e);select({line:sh.r},1)});pl.bindTooltip((isTram(sh.r)?'Tram ':'Bus ')+sh.r+' · '+agg.ln[sh.r]+' reports',{sticky:true});hotLines.addLayer(pl)});
+ Object.entries(agg.st).sort((a,b)=>a[1]-b[1]).forEach(([id,v])=>{const st=stopById[id];if(!st)return;const t=heat(v,agg.ms);
+  const c=L.circleMarker([st.y,st.x],{renderer:canvas,radius:3.5+t*8,color:'#121417',weight:1.5,fillColor:ramp(t),fillOpacity:.95});
+  c.on('click',e=>{L.DomEvent.stop(e);select({stop:id},1)});c.bindTooltip(st.n+' · '+v+' reports',{direction:'top',offset:[0,-6]});hotStops.addLayer(c)});
+ drawSel();side()}
+function drawSel(){selLayer.clearLayers();
+ if(qrStop&&stopById[qrStop]){const s=stopById[qrStop];selLayer.addLayer(L.circleMarker([s.y,s.x],{radius:13,color:'#FFD500',weight:3,fill:false,interactive:false}));selLayer.addLayer(L.circleMarker([s.y,s.x],{radius:6,color:'#141414',weight:2,fillColor:'#FFD500',fillOpacity:1,interactive:false}))}
+ if(!sel)return;
+ if(sel.stop){const s=stopById[sel.stop];if(s)selLayer.addLayer(L.circleMarker([s.y,s.x],{radius:12,color:'#fff',weight:3,fill:false,interactive:false}))}
+ if(sel.line)NET.shapes.filter(sh=>sh.r===sel.line).forEach(sh=>{selLayer.addLayer(L.polyline(sh.p,{color:'#fff',weight:7,opacity:.9,interactive:false}));selLayer.addLayer(L.polyline(sh.p,{color:agg.ln[sh.r]?ramp(heat(agg.ln[sh.r],agg.ml)):'#FFD500',weight:3.5,opacity:1,interactive:false}))})}
+
+/* ---------- side panel ---------- */
+const badges=ls=>ls.map(l=>`<button class="badge ${isTram(l)?'t':''}" data-line="${esc(l)}">${esc(l)}</button>`).join(' ');
+function metRows(counts){const mx=Math.max(1,...M.slice(0,5).map(m=>counts[m.k]||0));
+ return M.slice(0,5).map((m,k)=>{const v=counts[m.k]||0;return `<div class="met ${k===mi?'on':''}"><div class="top"><span>${m.long}</span><b>${v}</b></div><div class="bar"><i style="width:${v/mx*100}%;background:${v?ramp(heat(v,mx)):'transparent'}"></i></div></div>`}).join('')}
+function reportHref(id){return LIVE?BASE+'?stop='+encodeURIComponent(id):'report.html?stop='+encodeURIComponent(id)}
+function reportBtn(id,title,sub){if(inApp)return `<button class="cta" data-rep="${esc(id)}" data-title="${esc(title)}" data-sub="${esc(sub)}">Report an issue here</button>`;
+ return `<a class="cta" target="_top" href="${esc(reportHref(id))}">Report an issue here</a>`}
+const scope=()=>`${M[mi].t==='All'?'all reports':M[mi].t.toLowerCase()} · ${T[ti].t.toLowerCase()} · last 30 days`;
+function side(){const el=$('#side');if(!agg)return;
+ if(sel&&sel.stop){const s=stopById[sel.stop];if(!s){sel=null;return side()}const c=agg.stAll[s.id]||{},tot=c.all||0;
+  el.innerHTML=`<h2>${esc(s.n)}</h2><div class="hint">Carris stop ${esc(s.id)} · ${tot} report${tot===1?'':'s'} · ${T[ti].t.toLowerCase()}, last 30 days</div>
+  <div class="badges">${badges(s.l)}</div>${tot?metRows(c):`<div class="empty"><b>No reports here yet</b>Waiting at this stop? Tell us how it went.</div>`}
+  ${reportBtn(s.id,s.n,'Carris stop '+s.id+' · lines '+s.l.join(', '))}<button class="ghost" data-close>Back to ranking</button>`;return}
+ if(sel&&sel.line){const r=lineInfo[sel.line]||{r:sel.line,n:''},c=agg.lnAll[sel.line]||{},tot=c.all||0;
+  const top=NET.stops.filter(s=>s.l.includes(sel.line)&&agg.stAll[s.id]).map(s=>[s,agg.stAll[s.id].all]).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  el.innerHTML=`<h2>${isTram(r.r)?'Tram':'Bus'} ${esc(r.r)}</h2><div class="hint">${esc(r.n)} · ${tot} report${tot===1?'':'s'}, last 30 days</div>
+  ${tot?metRows(c):`<div class="empty"><b>No reports on this line yet</b>Riding the ${esc(r.r)}? Report from any stop on the line.</div>`}
+  ${top.length?`<div class="lbl" style="display:block">Most reported stops on this line</div>`+top.map(([s,v])=>`<button class="rank" data-stop="${esc(s.id)}"><span class="n" style="background:${ramp(heat(v,Math.max(1,top[0][1])))}"></span><span class="t"><b>${esc(s.n)}</b><span>Stop ${esc(s.id)}</span></span><span class="v">${v}</span></button>`).join(''):''}
+  <button class="ghost" data-close>Back to ranking</button>`;return}
+ const list=tab==='stops'?Object.entries(agg.st).map(([id,v])=>[stopById[id],v]).filter(x=>x[0]).sort((a,b)=>b[1]-a[1]).slice(0,8)
+  :Object.entries(agg.ln).map(([l,v])=>[lineInfo[l]||{r:l,n:''},v]).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ const mx=list.length?list[0][1]:1;
+ el.innerHTML=`<h2>Most reported · ${M[mi].t}</h2><div class="hint">${agg.n} report${agg.n===1?'':'s'} · ${T[ti].t.toLowerCase()} · last 30 days</div>
+ <div class="mleg"><span class="ramp"></span>Few → many reports</div>
+ <div class="tabs2"><button data-tab="stops" class="${tab==='stops'?'on':''}">Stops</button><button data-tab="lines" class="${tab==='lines'?'on':''}">Lines</button></div>
+ ${list.length?list.map(([o,v],i)=>tab==='stops'?`<button class="rank" data-stop="${esc(o.id)}"><span class="n" style="background:${ramp(heat(v,mx))}">${i+1}</span><span class="t"><b>${esc(o.n)}</b><span>Stop ${esc(o.id)} · ${esc(o.l.slice(0,5).join(', '))}</span></span><span class="v">${v}</span></button>`
+   :`<button class="rank" data-line="${esc(o.r)}"><span class="n" style="background:${ramp(heat(v,mx))}">${i+1}</span><span class="t"><b>${isTram(o.r)?'Tram':'Bus'} ${esc(o.r)}</b><span>${esc(o.n)}</span></span><span class="v">${v}</span></button>`).join('')
+  :`<div class="empty"><b>No reports yet for ${esc(scope())}</b>Be the first: scan a LisGo QR code at a stop, or tap any stop on the map.</div>`}`}
+
+/* ---------- interaction ---------- */
+function select(s,zoom){sel=s;drawSel();side();$('#side').scrollTop=0;
+ if(!zoom)return;
+ if(s.stop){const st=stopById[s.stop];if(st)map.flyTo([st.y,st.x],Math.max(map.getZoom(),16),{duration:.6})}
+ if(s.line){const sh=NET.shapes.filter(x=>x.r===s.line);if(sh.length)map.flyToBounds(L.latLngBounds(sh.flatMap(x=>x.p)),{padding:pad(),duration:.6})}}
+function pad(){return innerWidth<760?[30,30]:[60,60]}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+$('#metrics').innerHTML=SHOWN.map(i=>`<button class="chip ${i===mi?'on':''}" data-m="${i}">${M[i].t}</button>`).join('');
+$('#times').innerHTML=T.map((t,i)=>`<button class="chip ${i?'':'on'}" data-t="${i}">${t.t}</button>`).join('');
+$('#tsel').innerHTML=T.map((t,i)=>`<option value="${i}">${t.t}</option>`).join('');
+$('#tsel').addEventListener('change',e=>{ti=+e.target.value;document.querySelectorAll('[data-t]').forEach(c=>c.classList.toggle('on',+c.dataset.t===ti));paint()});
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ');
+function suggest(){const q=norm($('#q').value).trim(),box=$('#sugg');if(!q||!NET){box.hidden=true;return}
+ const lines=NET.routes.filter(r=>r.r.toLowerCase().startsWith(q)).slice(0,3).map(r=>`<button data-line="${esc(r.r)}"><span class="badge ${isTram(r.r)?'t':''}">${esc(r.r)}</span><span><b>${isTram(r.r)?'Tram':'Bus'} ${esc(r.r)}</b><small>${esc(r.n)}</small></span></button>`);
+ const words=q.split(/\s+/);const stops=NET.stops.filter(s=>{const n=norm(s.n);return words.every(w=>n.includes(w))||s.id===q}).slice(0,8-lines.length)
+  .map(s=>`<button data-stop="${esc(s.id)}"><span><b>${esc(s.n)}</b><small>Stop ${esc(s.id)} · ${esc(s.l.join(', '))}</small></span></button>`);
+ box.innerHTML=lines.concat(stops).join('')||'<button disabled><span>No stop or line found</span></button>';box.hidden=false}
+$('#q').addEventListener('input',suggest);$('#q').addEventListener('focus',suggest);
+$('#sf').addEventListener('submit',e=>{e.preventDefault();const b=$('#sugg button[data-stop],#sugg button[data-line]');if(b)b.click()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');
+ if(!e.target.closest('.toprow'))$('#sugg').hidden=true;if(!b)return;
+ if(b.dataset.m){mi=+b.dataset.m;document.querySelectorAll('[data-m]').forEach(c=>c.classList.toggle('on',c===b));return paint()}
+ if(b.dataset.t){ti=+b.dataset.t;$('#tsel').value=ti;document.querySelectorAll('[data-t]').forEach(c=>c.classList.toggle('on',c===b));return paint()}
+ if(b.dataset.tab){tab=b.dataset.tab;return side()}
+ if(b.dataset.stop){$('#sugg').hidden=true;$('#q').blur();return select({stop:b.dataset.stop},1)}
+ if(b.dataset.line){$('#sugg').hidden=true;$('#q').blur();return select({line:b.dataset.line},1)}
+ if(b.dataset.close!=null){sel=null;drawSel();return side()}
+ if(b.id==='hdl'){document.body.classList.toggle('full');return}
+ if(b.dataset.rep){try{window.parent.postMessage({type:'lisgo-report',title:b.dataset.title,sub:b.dataset.sub},'*')}catch(x){}return}
+ if(b.id==='zi')return map.zoomIn();if(b.id==='zo')return map.zoomOut();
+ if(b.id==='zr'){sel=null;drawSel();side();return map.flyTo([38.728,-9.145],13,{duration:.6})}});
+map.on('click',()=>{if(sel){sel=null;drawSel();side()}});
+
+/* ---------- start ---------- */
+(async()=>{try{NET=await loadNetwork()}catch(e){$('#loading').textContent='The Carris network could not be loaded. Please reload.';return}
+ NET.stops.forEach(s=>stopById[s.id]=s);NET.routes.forEach(r=>lineInfo[r.r]=r);
+ buildBase();REP=await loadReports();
+ $('#note').textContent='Real rider reports from LisGo QR codes, last 30 days · network: '+NET.feed;
+ const hq=location.hash.match(/^#qr-([0-9a-z-]+)$/i),q0=QR0.startsWith('__')?(hq?hq[1]:''):QR0;
+ if(q0&&stopById[q0]){qrStop=q0;const s=stopById[q0];$('#bn-t').textContent='You scanned the QR code at '+s.n;$('#bn-b').href=reportHref(s.id);$('#banner').classList.add('on');sel={stop:q0};map.setView([s.y,s.x],16)}
+ paint();$('#loading').remove()})();
+}
+</script>
+</body>
+</html>
